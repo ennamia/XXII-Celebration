@@ -144,7 +144,7 @@ html,body{overflow-x:clip;max-width:100%;touch-action:pan-y}
 <div class="nav"><button class="nx" data-go="3">Next</button><button class="sm" data-go="1">Back</button></div></div></section>
 <section class="card card3"><div class="lace"><i class="pn"></i><i class="t tl"></i><i class="t tr"></i><i class="t bl"></i><i class="t br"></i><i class="sd sl"></i><i class="sd sr"></i></div><div class="inner"><h2 class="h">Food &amp; RSVP</h2>
 <div class="food"><small>✦ Please note ✦</small><p>The food bill will be <em>shared equally</em> among all guests.</p></div>
-<input id="nm" placeholder="Your name" maxlength="60" aria-label="Your name">
+<input id="nm" placeholder="Your full name" maxlength="100" aria-label="Your full name">
 <div class="yn"><button data-v="yes">I’ll be there</button><button data-v="no">Can’t make it</button></div>
 <textarea id="ws" placeholder="A birthday wish for Victoria (optional)" maxlength="300" aria-label="Birthday wish"></textarea>
 <div class="nav"><button class="nx" id="send">Send RSVP</button><p id="msg"></p><button class="sm" data-go="2">Back</button></div></div></section>
@@ -162,7 +162,7 @@ const F={name:'entry.1498135098',att:'entry.877086558',wish:'entry.1424661284'};
 const OPT={yes:"Yes,  I'll be there",no:"Sorry, can't make it"};
 document.querySelectorAll('.yn button').forEach(b=>b.onclick=()=>{st=b.dataset.v;document.querySelectorAll('.yn button').forEach(x=>x.classList.toggle('on',x===b))});
 $('#send').onclick=async()=>{const name=$('#nm').value.trim(),wish=$('#ws').value.trim(),m=$('#msg'),btn=$('#send');
-if(!name||!st){m.textContent='Please add your name and choose attend or not.';return}
+if(!name||!st){m.textContent='Please add your full name and choose attend or not.';return}
 btn.disabled=true;m.textContent='Sending…';
 const body=new URLSearchParams();body.set(F.name,name);body.set(F.att,OPT[st]);body.set(F.wish,wish);
 try{await fetch(FORM+'formResponse',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
